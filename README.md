@@ -1,11 +1,65 @@
-# Treelife AI — Semantic Business Data Translation Layer
+# Treelife AI Enabler — Technical Assessment Master Portal
 
-> **Technical Assessment Submission**  
-> *Autonomous, dynamic translation layer that bridges plain English business questions to messy, non-standard SaaS data structures.*
+> **Candidate:** Archit Shah  
+> **Role:** AI Enabler, Implementation & Business Transformation  
+> **Company:** Treelife Ventures Services Pvt. Ltd. (Founders Office, BKC, Mumbai)  
 
 ---
 
-## 🎯 Executive Summary & Core Philosophy
+## 📌 Executive Submission Index
+
+This repository contains the complete end-to-end deliverables for the **Treelife AI Enabler Technical Assessment**, covering all 3 required tasks:
+
+| Task | Title & Subject | Status | Deliverable Location |
+| :--- | :--- | :--- | :--- |
+| **Task A** | **Enterprise AI Prompt Library Architecture** | ✅ Completed | [`Task_A_Prompt_Library.md`](file:///Users/ashokshah/Downloads/Treelife%20Assignment/Task_A_Prompt_Library.md) |
+| **Task B** | **Legal Team Workflow Transformation & Risk Boundaries** | ✅ Completed | [`Task_B_Legal_AI_Workflow.md`](file:///Users/ashokshah/Downloads/Treelife%20Assignment/Task_B_Legal_AI_Workflow.md) |
+| **Task D** | **Semantic Business Data Translation & Diagnostic Layer** | ✅ Shipped & Live | [`README.md`](#task-d-semantic-business-data-translation-layer) & [`src/`](file:///Users/ashokshah/Downloads/Treelife%20Assignment/src) |
+
+---
+
+## 📁 Repository Overview
+
+```
+Treelife Assignment/
+├── README.md                      # Master Portal & Task D Architecture Whitepaper
+├── Task_A_Prompt_Library.md       # Task A: Enterprise Prompt Library & 5 Production Prompts
+├── Task_B_Legal_AI_Workflow.md    # Task B: Legal Workflow Transformation & Risk Boundaries
+├── package.json                   # Dependencies (React, TypeScript, Vite, Tailwind v4, Lucide)
+├── vite.config.ts
+├── src/
+│   ├── types/
+│   │   └── index.ts               # Core domain interfaces (Profiles, Hypotheses, Diagnostics)
+│   ├── engine/
+│   │   ├── profiler.ts            # Autonomous schema & data profiling engine
+│   │   ├── queryEngine.ts         # Multi-hypothesis execution engine
+│   │   └── diagnosticEngine.ts    # Root cause zero-result diagnostic engine
+│   ├── connectors/
+│   │   ├── baseConnector.ts       # SaaS connector interface
+│   │   ├── crmConnector.ts        # Messy CRM, Jira, and Drive connectors
+│   │   └── restApiConnector.ts    # Custom REST API / JSON dataset connector for evaluators
+│   ├── data/
+│   │   ├── messyCrmData.ts        # Real-world messy CRM dataset (Garima, Ishan, Rahul)
+│   │   ├── messyJiraData.ts       # Messy Jira dataset (Alex's urgent tickets)
+│   │   └── messyDriveData.ts      # Messy Google Drive dataset (Folder hierarchy state)
+│   └── ui/
+│       ├── App.tsx                # Main dashboard workspace
+│       └── components/
+│           ├── Header.tsx         # Live dataset diagnostics & evaluator modal trigger
+│           ├── QueryBar.tsx       # Natural language prompt bar with test chips
+│           ├── SchemaViewer.tsx   # Discovered data dictionary & quirks inspector
+│           ├── ResultCard.tsx     # Hero result, trust score, reasoning audit log, naive vs semantic comparison
+│           ├── DataGrid.tsx       # Matching verified records table & JSON record inspector
+│           └── EvaluatorModal.tsx # Evaluator tool to test custom CRM APIs or raw JSON
+```
+
+---
+
+# Task D: Semantic Business Data Translation Layer
+
+> *Autonomous, dynamic translation layer that bridges plain English business questions to messy, non-standard SaaS data structures.*
+
+## 🎯 Core Philosophy & Problem Statement
 
 When non-technical business users ask questions like **"How many open deals does Garima own?"**, traditional SaaS integrations and naive Text-to-SQL / RAG pipelines fail. 
 
@@ -41,7 +95,7 @@ Rather than manually hardcoding per-client field mappings (which breaks the mome
 │ 3. Transparency, Diagnostic & Audit Layer             │
 │    - Generates human-explainable proof of translation   │
 │    - Performs Root Cause Diagnosis on 0-result cases    │
-└────────────────────────────────────────────────────────┘
+└────────────────────────────┬───────────────────────────┘
 ```
 
 ---
@@ -87,12 +141,12 @@ The demonstration workspace includes 3 pre-loaded messy SaaS environments plus a
 - Node.js `v18.0.0` or higher
 - npm `v9.0.0` or higher
 
-### Installation
+### Installation & Run
 
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/your-username/treelife-semantic-translation-layer.git
-   cd treelife-semantic-translation-layer
+   git clone https://github.com/architshahdigital/treelife-ai-semantic-translation-layer.git
+   cd treelife-ai-semantic-translation-layer
    ```
 
 2. **Install dependencies**:
@@ -121,15 +175,6 @@ We built a dedicated **Evaluator Test Suite** directly into the UI so reviewers 
 2. Select **Option A** to paste raw JSON records, OR **Option B** to input a live REST API URL (e.g. `https://api.yourcrm.com/v1/deals`).
 3. Click **"Apply & Run Autonomous Profiler"**.
 4. Watch the profiler discover column anomalies, build entity clusters, and answer natural language queries instantly!
-
----
-
-## 🔮 Enterprise Production Roadmap
-
-For full production deployment at scale, this translation layer is designed to support:
-- **Model Context Protocol (MCP)**: Native integration with Claude / AGY MCP servers to query tools dynamically via standardized MCP tools.
-- **Vector Embedding Hybrid Search**: Combining dense semantic embeddings with sparse string alias clustering for ultra-fast multi-tenant profiling.
-- **Active Feedback Learning Loop**: Allowing domain admins to confirm or adjust detected schema quirks with 1-click approvals.
 
 ---
 

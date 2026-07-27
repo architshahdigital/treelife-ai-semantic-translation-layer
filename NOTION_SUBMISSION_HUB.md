@@ -24,23 +24,23 @@ This Notion workspace contains the complete end-to-end deliverables for the **Tr
 
 > **Goal:** Design a prompt library architecture so any team member across Treelife's 5 core verticals (VCFO, Financial Advisory, Legal Contracts, Legal Transactions, Compliance) can find, trust, and use prompts independently.
 
-### 1. Structure & Taxonomy
+### 1. Structure & Taxonomy (5 Core Treelife Teams)
 
 ```
-┌────────────────────────────────────────────────────────────────────────┐
-│                   TREELIFE ENTERPRISE PROMPT HUB                      │
-├────────────────────────────────────────────────────────────────────────┤
-│ 🔍 Global Search & Filter (Vertical | Doc Type | Risk Tier | Model)   │
-├─────────────────┬──────────────────┬─────────────────┬─────────────────┤
-│   📁 LEGAL      │    📁 VCFO       │  📁 ADVISORY    │  📁 COMPLIANCE  │
-│ - Contracts     - Cash Runway      - Valuation       - Statutory Tax   │
-│ - Transactions  - MIS Reporting    - M&A Due Dil     - MCA Filings     │
-└─────────────────┴──────────────────┴─────────────────┴─────────────────┘
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                   TREELIFE ENTERPRISE PROMPT HUB                                       │
+├────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ 🔍 Global Search & Filter (Vertical | Doc Type | Risk Tier | Model)                                    │
+├───────────────────┬───────────────────┬───────────────────┬─────────────────────┬──────────────────────┤
+│ 📁 LEGAL CONTRACTS│ 📁 LEGAL TRANS.   │    📁 VCFO       │ 📁 FIN. ADVISORY    │    📁 COMPLIANCE     │
+│ - NDAs & MSAs     - SSAs & SHAs       - Cash Runway       - Valuations          - Statutory Tax        │
+│ - Vendor SLAs     - Termsheet Audit   - MIS Reporting     - M&A Financials      - MCA Filings          │
+└───────────────────┴───────────────────┴───────────────────┴─────────────────────┴──────────────────────┘
 ```
 
 #### Standardized Prompt Metadata Schema
 - **Prompt ID:** Unique alphanumeric code (e.g. `PRM-LEG-CON-001`).
-- **Vertical:** Legal Contracts / Transactions / VCFO / Financial Advisory / Compliance.
+- **Vertical (5 Teams):** Legal Contracts / Legal Transactions / VCFO / Financial Advisory / Compliance.
 - **Risk Tier:** **Low** (Internal draft) | **Medium** (Client report) | **High** (Legal/Tax binding - Partner Gate).
 - **Recommended Model Tier:** Frontier Reasoning Tier (e.g., Sonnet 3.7 / GPT-4.5 / DeepSeek R1).
 - **Input Variables:** Formatted as `{{VARIABLE_NAME}}`.
@@ -61,7 +61,7 @@ This Notion workspace contains the complete end-to-end deliverables for the **Tr
 
 ---
 
-### 3. Five Sample Production Prompts (Legal Team)
+### 3. Five Sample Production Prompts (Legal Teams)
 
 <details>
 <summary><b>Prompt 1: NDA Deviations & Risk Matrix Extractor (PRM-LEG-CON-001)</b></summary>

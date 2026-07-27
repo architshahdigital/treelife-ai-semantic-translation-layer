@@ -2,7 +2,7 @@
 
 **Company:** Treelife Ventures Services Pvt. Ltd.  
 **Role:** AI Enabler, Implementation & Business Transformation  
-**Target Audiences:** Legal Contracts, Legal Transactions, VCFO, Financial Advisory, Compliance  
+**Target Audiences (5 Teams):** Legal Contracts, Legal Transactions, VCFO, Financial Advisory, Compliance  
 
 ---
 
@@ -10,20 +10,20 @@
 
 A corporate prompt library must not be a static list of text snippets in a Google Doc. In a multi-disciplinary advisory firm like Treelife, an enterprise prompt library requires:
 
-1. **Taxonomy & Metadata Schema:** Strict classification by team, document type, risk severity, model tier, and input parameters.
+1. **Taxonomy & Metadata Schema:** Strict classification across Treelife's 5 core teams, document type, risk severity, model tier, and input parameters.
 2. **Governance & Approval Lifecycle:** Clear 4-stage lifecycle (`Draft` ──► `Staged` ──► `Verified` ──► `Deprecated`) with partner review gates for high-risk legal/financial outputs.
 3. **Contextual Retrieval:** Easy accessibility via internal tools (Raycast snippets, Notion AI, MS Word Add-ins) so employees never copy-paste from outdated files.
 
 ```
-┌────────────────────────────────────────────────────────────────────────┐
-│                   TREELIFE ENTERPRISE PROMPT HUB                      │
-├────────────────────────────────────────────────────────────────────────┤
-│ 🔍 Global Search & Filter (Vertical | Doc Type | Risk Tier | Model)   │
-├─────────────────┬──────────────────┬─────────────────┬─────────────────┤
-│   📁 LEGAL      │    📁 VCFO       │  📁 ADVISORY    │  📁 COMPLIANCE  │
-│ - Contracts     - Cash Runway      - Valuation       - Statutory Tax   │
-│ - Transactions  - MIS Reporting    - M&A Due Dil     - MCA Filings     │
-└─────────────────┴──────────────────┴─────────────────┴─────────────────┘
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                   TREELIFE ENTERPRISE PROMPT HUB                                       │
+├────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ 🔍 Global Search & Filter (Vertical | Doc Type | Risk Tier | Model)                                    │
+├───────────────────┬───────────────────┬───────────────────┬─────────────────────┬──────────────────────┤
+│ 📁 LEGAL CONTRACTS│ 📁 LEGAL TRANS.   │    📁 VCFO       │ 📁 FIN. ADVISORY    │    📁 COMPLIANCE     │
+│ - NDAs & MSAs     - SSAs & SHAs       - Cash Runway       - Valuations          - Statutory Tax        │
+│ - Vendor SLAs     - Termsheet Audit   - MIS Reporting     - M&A Financials      - MCA Filings          │
+└───────────────────┴───────────────────┴───────────────────┴─────────────────────┴──────────────────────┘
 ```
 
 ---
@@ -36,7 +36,7 @@ Every prompt in the Treelife Enterprise Library adheres to the following metadat
 | :--- | :--- | :--- |
 | **Prompt ID** | Unique alphanumeric tracking code | `PRM-LEG-CON-001` |
 | **Title** | Concise functional name | `NDA Deviations & Risk Extractor` |
-| **Vertical** | `Legal Contracts` \| `Legal Transactions` \| `VCFO` \| `Financial Advisory` \| `Compliance` | `Legal Contracts` |
+| **Vertical (5 Teams)**| `Legal Contracts` \| `Legal Transactions` \| `VCFO` \| `Financial Advisory` \| `Compliance` | `Legal Contracts` |
 | **Target Document** | Specific document type targeted | `Non-Disclosure Agreement (NDA)` |
 | **Risk Tier** | `Low` (Internal draft) \| `Medium` (Client report) \| `High` (Legal/Tax binding - Partner Gate) | `High` |
 | **Recommended Model**| Frontier Reasoning Tier (e.g. Sonnet 3.7 / GPT-4.5 / DeepSeek R1) | `Sonnet 3.7` |
@@ -242,7 +242,7 @@ Verify that 100% of pre-incorporation and post-incorporation intellectual proper
 
 ```markdown
 <system_instructions>
-Extract uptime commitments, maintenance exclusions, SLA penalty credits, notice periods, and termination fees from vendor contracts.
+Extract uptime guarantees, planned maintenance exclusions, SLA credits, notice periods, and termination penalties from vendor contracts.
 </system_instructions>
 
 <input_data>

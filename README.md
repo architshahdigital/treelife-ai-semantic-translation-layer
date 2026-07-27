@@ -116,32 +116,20 @@ To maintain full engineering transparency, the following technical trade-offs an
 
 ---
 
-## Quickstart & Local Setup Instructions
+## Deployment & Hosting Options
 
-### Prerequisites
-- Node.js `v18.0.0` or higher
-- npm `v9.0.0` or higher
+### Option 1: Netlify Deployment (Recommended)
+This repository includes a pre-configured `netlify.toml` file. To deploy:
+1. Log in to [app.netlify.com](https://app.netlify.com).
+2. Click **Add new site** → **Import an existing project** → Select **GitHub**.
+3. Choose `architshahdigital/treelife-ai-semantic-translation-layer`.
+4. Netlify will auto-detect `netlify.toml` and deploy the site in ~30 seconds.
 
-### Installation & Run
-
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/architshahdigital/treelife-ai-semantic-translation-layer.git
-   cd treelife-ai-semantic-translation-layer
-   ```
-
-2. **Install dependencies**:
-   ```bash
-   npm install
-   ```
-
-3. **Start the local development server**:
-   ```bash
-   npm run dev
-   ```
-   Open `http://localhost:5173` in your browser to test the interactive dashboard.
-
-4. **Build for production**:
-   ```bash
-   npm run build
-   ```
+### Option 2: Local Development Setup
+```bash
+git clone https://github.com/architshahdigital/treelife-ai-semantic-translation-layer.git
+cd treelife-ai-semantic-translation-layer
+npm install
+npm run dev
+```
+Open `http://localhost:5173` to test the interactive dashboard.

@@ -1,27 +1,27 @@
-# 🚀 Treelife AI Enabler — Technical Assessment Submission
+# Treelife AI Enabler — Technical Assessment Submission
 
-> 📌 **Candidate:** Archit Shah  
-> 💼 **Role:** AI Enabler, Implementation & Business Transformation  
-> 🏢 **Company:** Treelife Ventures Services Pvt. Ltd. (Founders Office, BKC, Mumbai)  
-> 🔗 **GitHub Repository:** [https://github.com/architshahdigital/treelife-ai-semantic-translation-layer](https://github.com/architshahdigital/treelife-ai-semantic-translation-layer)  
+**Candidate:** Archit Shah  
+**Role:** AI Enabler, Implementation & Business Transformation  
+**Company:** Treelife Ventures Services Pvt. Ltd. (Founders Office, BKC, Mumbai)  
+**GitHub Repository:** [https://github.com/architshahdigital/treelife-ai-semantic-translation-layer](https://github.com/architshahdigital/treelife-ai-semantic-translation-layer)  
 
 ---
 
-## 📌 Submission Navigation Hub
+## Submission Navigation Hub
 
 This Notion workspace contains the complete end-to-end deliverables for the **Treelife AI Technical Assessment**:
 
 | Task | Core Focus | Status | Quick Jump |
 | :--- | :--- | :--- | :--- |
-| **Task A** | **Enterprise AI Prompt Library Architecture & 5 Sample Prompts** | ✅ Complete | [Go to Task A](#task-a-the-prompt-library) |
-| **Task B** | **Legal Team Workflow Transformation, Tool Stack & Risk Boundaries** | ✅ Complete | [Go to Task B](#task-b-the-legal-team-workflow) |
-| **Task D** | **Semantic Business Data Translation & Diagnostic Layer (Live Code)** | ✅ Shipped | [Go to Task D](#task-d-semantic-business-data-translation-layer) |
+| **Task A** | **Enterprise AI Prompt Library Architecture & 5 Sample Prompts** | Complete | [Go to Task A](#task-a-the-prompt-library) |
+| **Task B** | **Legal Team Workflow Transformation, Tool Stack & Risk Boundaries** | Complete | [Go to Task B](#task-b-the-legal-team-workflow) |
+| **Task D** | **Semantic Business Data Translation & Diagnostic Layer (Live Code)** | Shipped & Deployed | [Go to Task D](#task-d-semantic-business-data-translation-layer) |
 
 ---
 
 # Task A: The Prompt Library
 
-> 💡 **Goal:** Design a prompt library architecture so any team member across Treelife's 5 core verticals (VCFO, Financial Advisory, Legal Contracts, Legal Transactions, Compliance) can find, trust, and use prompts independently.
+> **Goal:** Design a prompt library architecture so any team member across Treelife's 5 core verticals (VCFO, Financial Advisory, Legal Contracts, Legal Transactions, Compliance) can find, trust, and use prompts independently.
 
 ### 1. Structure & Taxonomy
 
@@ -41,7 +41,7 @@ This Notion workspace contains the complete end-to-end deliverables for the **Tr
 - **Prompt ID:** Unique alphanumeric code (e.g. `PRM-LEG-CON-001`).
 - **Vertical:** Legal Contracts / Transactions / VCFO / Financial Advisory / Compliance.
 - **Risk Tier:** **Low** (Internal draft) | **Medium** (Client report) | **High** (Legal/Tax binding - Partner Gate).
-- **Recommended Model:** Claude 3.5 Sonnet / GPT-4o.
+- **Recommended Model Tier:** Frontier Reasoning Tier (e.g., Claude 3.5 Sonnet / GPT-4o).
 - **Input Variables:** Formatted as `{{VARIABLE_NAME}}`.
 - **Owner / Steward:** Designated Subject Matter Expert (SME).
 
@@ -63,7 +63,7 @@ This Notion workspace contains the complete end-to-end deliverables for the **Tr
 ### 3. Five Sample Production Prompts (Legal Team)
 
 <details>
-<summary><b>📄 Prompt 1: NDA Deviations & Risk Matrix Extractor (PRM-LEG-CON-001)</b></summary>
+<summary><b>Prompt 1: NDA Deviations & Risk Matrix Extractor (PRM-LEG-CON-001)</b></summary>
 
 ```markdown
 <system_instructions>
@@ -90,7 +90,7 @@ You are a Senior Legal Counsel at Treelife Ventures. Analyze a third-party Non-D
 </details>
 
 <details>
-<summary><b>📄 Prompt 2: SSA Termsheet Compliance Checker (PRM-LEG-TXN-002)</b></summary>
+<summary><b>Prompt 2: SSA Termsheet Compliance Checker (PRM-LEG-TXN-002)</b></summary>
 
 ```markdown
 <system_instructions>
@@ -110,7 +110,7 @@ Compare a draft Share Subscription Agreement (SSA) against the agreed VC Termshe
 </details>
 
 <details>
-<summary><b>📄 Prompt 3: SaaS MSA Liability & Indemnity Analyzer (PRM-LEG-CON-003)</b></summary>
+<summary><b>Prompt 3: SaaS MSA Liability & Indemnity Analyzer (PRM-LEG-CON-003)</b></summary>
 
 ```markdown
 <system_instructions>
@@ -131,7 +131,7 @@ Review SaaS Master Services Agreement (MSA) Limitation of Liability and Indemnif
 </details>
 
 <details>
-<summary><b>📄 Prompt 4: IP Assignment & Founder Vesting Synthesizer (PRM-LEG-TXN-004)</b></summary>
+<summary><b>Prompt 4: IP Assignment & Founder Vesting Synthesizer (PRM-LEG-TXN-004)</b></summary>
 
 ```markdown
 <system_instructions>
@@ -145,7 +145,7 @@ Verify that 100% of pre-incorporation and future IP is irrevocably assigned to t
 </details>
 
 <details>
-<summary><b>📄 Prompt 5: Vendor SLA & Termination Penalty Synthesizer (PRM-LEG-CON-005)</b></summary>
+<summary><b>Prompt 5: Vendor SLA & Termination Penalty Synthesizer (PRM-LEG-CON-005)</b></summary>
 
 ```markdown
 <system_instructions>
@@ -162,7 +162,7 @@ Extract uptime guarantees, planned maintenance exclusions, SLA credits, notice p
 
 # Task B: The Legal Team Workflow
 
-> ⚖️ **Goal:** Compress legal drafting and review time for high-volume contracts (SSAs, SHAs, MSAs, NDAs) without sacrificing quality or increasing risk.
+> **Goal:** Compress legal drafting and review time for high-volume contracts (SSAs, SHAs, MSAs, NDAs) without sacrificing quality or increasing risk.
 
 ### 1. Architecture Diagram (Trigger ──► Processing ──► Output)
 
@@ -181,15 +181,15 @@ Extract uptime guarantees, planned maintenance exclusions, SLA credits, notice p
 │                                                   ▼                                                     │
 │ [PROCESSING TIER 2: AI Redlining & Risk Scoring]                                                        │
 │  ├── In-Editor Word Assistant (Harvey AI / Spellbook) compares redlines against Treelife Playbook       │
-│  └── Flags risk severity: 🟢 Green (Auto-Pass) | 🟡 Yellow (Assoc Review) | 🔴 Red (Partner Gate)      │
+│  └── Flags risk severity: Green (Auto-Pass) | Yellow (Assoc Review) | Red (Partner Gate)                │
 │                                                   │                                                     │
 │                                                   ▼                                                     │
 │ [PROCESSING TIER 3: Human-in-the-Loop Review Gate]                                                      │
-│  └── Associate & Partner sign off on 🔴 Red Risk Items (Indemnities, Liability Caps, IP Waivers)        │
+│  └── Associate & Partner sign off on Red Risk Items (Indemnities, Liability Caps, IP Waivers)           │
 │                                                   │                                                     │
 │                                                   ▼                                                     │
 │ [OUTPUT]                                                                                                │
-│ Executable Contract + Risk Audit Matrix dispatched via Digio.in e-Sign & archived in Drive Indexer    │
+│ Executable Contract + Risk Audit Matrix dispatched via Digio.in e-Sign & archived in Drive Indexer     │
 └─────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -212,7 +212,7 @@ Extract uptime guarantees, planned maintenance exclusions, SLA credits, notice p
 
 ```
 BASELINE (40 hrs/wk) : [ Intake 10% ] [ First Draft 35% ] [ Review & Redlining 40% ] [ Execution 15% ]
-TRANSFORMED (12 hrs)  : [ Intake 3% ] [ Auto-Draft 7% ]   [ Risk Gate Review 15% ]   [ Auto-Exec 5% ]  (70% Reduction)
+TRANSFORMED (12 hrs)  : [ Intake 3% ] [ Auto-Draft 7% ]   [ Risk Gate Review 15% ]   [ Auto-Exec 5% ]  (70% Modeled Reduction)
 ```
 
 | Lifecycle Stage | Baseline Time | Transformed Time | Operational Friction Solved |
@@ -238,7 +238,7 @@ TRANSFORMED (12 hrs)  : [ Intake 3% ] [ Auto-Draft 7% ]   [ Risk Gate Review 15%
 
 # Task D: Semantic Business Data Translation Layer
 
-> ⚙️ **Goal:** Build an autonomous translation layer that bridges plain English business questions to non-standard, messy SaaS data structures with transparent audit trails and zero-result root cause diagnostics.
+> **Goal:** Build an autonomous translation layer that bridges plain English business questions to non-standard, messy SaaS data structures with transparent audit trails and zero-result root cause diagnostics.
 
 🔗 **Live Codebase:** [https://github.com/architshahdigital/treelife-ai-semantic-translation-layer](https://github.com/architshahdigital/treelife-ai-semantic-translation-layer)
 
@@ -270,7 +270,7 @@ TRANSFORMED (12 hrs)  : [ Intake 3% ] [ Auto-Draft 7% ]   [ Risk Gate Review 15%
 │ 3. Transparency, Diagnostic & Audit Layer             │
 │    - Generates human-explainable proof of translation   │
 │    - Performs Root Cause Diagnosis on 0-result cases    │
-└────────────────────────────Tue─────────────────────────┘
+└────────────────────────────────────────────────────────┘
 ```
 
 ---
@@ -287,7 +287,26 @@ TRANSFORMED (12 hrs)  : [ Intake 3% ] [ Auto-Draft 7% ]   [ Risk Gate Review 15%
 
 ---
 
-## 🛠️ Quickstart to Run the Demo Locally
+### 3. Known Technical Boundaries & System Limits
+
+1. **Seed Lexicon + Heuristic Profiling (Not Pure Unconstrained LLM)**:
+   - The current browser implementation relies on a deterministic profiling engine using seed lexicons (`dead`, `lost`, `archive`, `terminated`) combined with cardinality and name distribution heuristics.
+   - *Production Roadmap:* Replace the static seed lexicon with a hybrid pipeline combining local regex/cardinality heuristics with zero-shot LLM classification (Claude / GPT-4o) for un-indexed custom stage vocabulary.
+
+2. **CORS & Authentication Boundary on Live REST Endpoints**:
+   - In Evaluator Mode, direct browser-side fetching (`fetch(apiUrl)`) to live SaaS platforms (Pipedrive, Zoho, Jira) will hit browser CORS policies and requires missing authentication headers (Bearer tokens / OAuth).
+   - *Production Roadmap:* Route external REST API queries through a secure backend proxy server (Node.js/Express or AWS Lambda) that handles token injection and CORS headers. Use **Option A (JSON Paste)** for local browser-side evaluator testing.
+
+3. **In-Browser Compute Scale Ceiling**:
+   - Full string scan and entity alias clustering run in-memory within the client browser. This executes in under 5ms for datasets up to ~5,000 rows.
+   - *Production Roadmap:* For enterprise datasets (>50,000 records), push string profiling down to the database tier using Postgres trigram indexing (`pg_trgm`) or vector similarity search (Qdrant / Pinecone).
+
+4. **Modeled Operational Metrics in Task B**:
+   - The time allocation figures in Task B (70% time reduction, 40-to-12 hours per week) are **modeled operational projections based on workflow mapping**, not measured empirical benchmarks. We recommend validating these projections via a 2-week time-sample pilot with Treelife legal associates.
+
+---
+
+## Quickstart to Run the Demo Locally
 
 ```bash
 git clone https://github.com/architshahdigital/treelife-ai-semantic-translation-layer.git

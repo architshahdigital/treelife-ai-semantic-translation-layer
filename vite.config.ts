@@ -8,4 +8,5 @@ export default defineConfig({
     react(),
     tailwindcss()
   ],
+  base: './', // Ensures relative assets loading for GitHub Pages & custom hosts
 })

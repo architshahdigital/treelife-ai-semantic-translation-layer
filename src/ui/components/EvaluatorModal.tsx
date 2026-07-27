@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Code, Server, Check, AlertCircle, RefreshCw, X } from 'lucide-react';
+import { Code, Server, Check, AlertCircle, RefreshCw, X, Info } from 'lucide-react';
 import type { RawRecord } from '../../types';
 
 interface EvaluatorModalProps {
@@ -81,7 +81,7 @@ export const EvaluatorModal: React.FC<EvaluatorModalProps> = ({
       onLoadCustomRecords(records, datasetName || 'Custom REST API Endpoint');
       onClose();
     } catch (e: any) {
-      setErrorMsg(`API Fetch Failed: ${e.message}`);
+      setErrorMsg(`API Fetch Failed (CORS / Auth Limitation): Direct browser fetching to production SaaS APIs (Pipedrive/Zoho) blocks unauthenticated requests due to CORS and missing Bearer tokens. Use Option A (JSON Paste) for local evaluator testing.`);
     } finally {
       setIsFetching(false);
     }
@@ -98,9 +98,9 @@ export const EvaluatorModal: React.FC<EvaluatorModalProps> = ({
               <Code className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white">Evaluator Test Suite: Connect Your Own CRM / Data</h3>
+              <h3 className="text-base font-bold text-white">Evaluator Test Suite: Custom Schema Inspector</h3>
               <p className="text-xs text-slate-400">
-                Plug in your own messy REST API endpoint or paste raw JSON records to test dynamic profiling.
+                Test the autonomous profiler on your own client datasets or raw JSON outputs.
               </p>
             </div>
           </div>
@@ -109,40 +109,51 @@ export const EvaluatorModal: React.FC<EvaluatorModalProps> = ({
           </button>
         </div>
 
+        {/* Technical Limitation Notice */}
+        <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300 space-y-1">
+          <div className="flex items-center gap-1.5 font-semibold text-teal-400">
+            <Info className="h-3.5 w-3.5" />
+            <span>Architecture Note on Live REST Fetching:</span>
+          </div>
+          <p className="text-[11px] text-slate-400 leading-relaxed">
+            Direct browser-side fetching to third-party SaaS APIs (Pipedrive, Zoho, Jira) will hit browser CORS policies and requires server-side API key injection. For evaluator testing without a proxy server, <b>Option A (JSON Paste)</b> is recommended.
+          </p>
+        </div>
+
         {/* Dataset Label Input */}
         <div>
-          <label className="text-xs font-semibold text-slate-300 block mb-1">Dataset Name Label:</label>
+          <label className="text-xs font-semibold text-slate-300 block mb-1">Dataset Label Name:</label>
           <input
             type="text"
             value={datasetName}
             onChange={(e) => setDatasetName(e.target.value)}
-            className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 outline-none focus:border-emerald-500"
+            className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 outline-none focus:border-emerald-500 font-mono"
           />
         </div>
 
-        {/* Tab 1: Paste JSON */}
+        {/* Option A: Paste JSON */}
         <div className="space-y-2">
           <label className="text-xs font-semibold text-slate-300 flex items-center justify-between">
-            <span>Option A: Paste Custom JSON Data Array:</span>
-            <span className="text-[11px] text-slate-500">Supports any custom columns & messy values</span>
+            <span>Option A: Paste Custom JSON Data Array (Recommended):</span>
+            <span className="text-[11px] text-teal-400 font-medium">Bypasses CORS & Auth</span>
           </label>
           <textarea
             value={jsonText}
             onChange={(e) => setJsonText(e.target.value)}
-            rows={8}
+            rows={7}
             className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs font-mono text-emerald-400 outline-none focus:border-emerald-500"
           />
         </div>
 
-        {/* Tab 2: Connect REST Endpoint */}
+        {/* Option B: Connect REST Endpoint */}
         <div className="space-y-2 pt-2 border-t border-slate-800">
-          <label className="text-xs font-semibold text-slate-300 block">Option B: Connect Live REST API Endpoint (URL):</label>
+          <label className="text-xs font-semibold text-slate-300 block">Option B: CORS-Enabled Public REST Endpoint (URL):</label>
           <div className="flex items-center gap-2">
             <input
               type="text"
               value={apiUrl}
               onChange={(e) => setApiUrl(e.target.value)}
-              placeholder="https://api.yourcrm.com/v1/deals"
+              placeholder="https://api.example.com/v1/public-deals"
               className="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 outline-none focus:border-emerald-500 font-mono"
             />
             <button
@@ -177,7 +188,7 @@ export const EvaluatorModal: React.FC<EvaluatorModalProps> = ({
             className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-lg shadow-emerald-600/20 cursor-pointer flex items-center gap-1.5"
           >
             <Check className="h-4 w-4" />
-            Apply & Run Autonomous Profiler
+            Apply & Profile Schema
           </button>
         </div>
 

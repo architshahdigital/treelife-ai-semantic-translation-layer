@@ -1,74 +1,34 @@
-# Treelife AI Enabler — Technical Assessment Master Portal
+# Treelife AI — Semantic Business Data Translation Layer
 
-> **Candidate:** Archit Shah  
-> **Role:** AI Enabler, Implementation & Business Transformation  
-> **Company:** Treelife Ventures Services Pvt. Ltd. (Founders Office, BKC, Mumbai)  
+**Technical Assessment Submission**  
+*Autonomous, dynamic translation layer that bridges plain English business questions to non-standard, messy SaaS data structures.*
 
 ---
 
-## 📌 Executive Submission Index
+## Executive Submission Index
 
-This repository contains the complete end-to-end deliverables for the **Treelife AI Enabler Technical Assessment**, covering all 3 required tasks:
+This repository contains the complete end-to-end deliverables for the **Treelife AI Enabler Technical Assessment**:
 
 | Task | Title & Subject | Status | Deliverable Location |
 | :--- | :--- | :--- | :--- |
-| **Task A** | **Enterprise AI Prompt Library Architecture** | ✅ Completed | [`Task_A_Prompt_Library.md`](file:///Users/ashokshah/Downloads/Treelife%20Assignment/Task_A_Prompt_Library.md) |
-| **Task B** | **Legal Team Workflow Transformation & Risk Boundaries** | ✅ Completed | [`Task_B_Legal_AI_Workflow.md`](file:///Users/ashokshah/Downloads/Treelife%20Assignment/Task_B_Legal_AI_Workflow.md) |
-| **Task D** | **Semantic Business Data Translation & Diagnostic Layer** | ✅ Shipped & Live | [`README.md`](#task-d-semantic-business-data-translation-layer) & [`src/`](file:///Users/ashokshah/Downloads/Treelife%20Assignment/src) |
-
----
-
-## 📁 Repository Overview
-
-```
-Treelife Assignment/
-├── README.md                      # Master Portal & Task D Architecture Whitepaper
-├── Task_A_Prompt_Library.md       # Task A: Enterprise Prompt Library & 5 Production Prompts
-├── Task_B_Legal_AI_Workflow.md    # Task B: Legal Workflow Transformation & Risk Boundaries
-├── package.json                   # Dependencies (React, TypeScript, Vite, Tailwind v4, Lucide)
-├── vite.config.ts
-├── src/
-│   ├── types/
-│   │   └── index.ts               # Core domain interfaces (Profiles, Hypotheses, Diagnostics)
-│   ├── engine/
-│   │   ├── profiler.ts            # Autonomous schema & data profiling engine
-│   │   ├── queryEngine.ts         # Multi-hypothesis execution engine
-│   │   └── diagnosticEngine.ts    # Root cause zero-result diagnostic engine
-│   ├── connectors/
-│   │   ├── baseConnector.ts       # SaaS connector interface
-│   │   ├── crmConnector.ts        # Messy CRM, Jira, and Drive connectors
-│   │   └── restApiConnector.ts    # Custom REST API / JSON dataset connector for evaluators
-│   ├── data/
-│   │   ├── messyCrmData.ts        # Real-world messy CRM dataset (Garima, Ishan, Rahul)
-│   │   ├── messyJiraData.ts       # Messy Jira dataset (Alex's urgent tickets)
-│   │   └── messyDriveData.ts      # Messy Google Drive dataset (Folder hierarchy state)
-│   └── ui/
-│       ├── App.tsx                # Main dashboard workspace
-│       └── components/
-│           ├── Header.tsx         # Live dataset diagnostics & evaluator modal trigger
-│           ├── QueryBar.tsx       # Natural language prompt bar with test chips
-│           ├── SchemaViewer.tsx   # Discovered data dictionary & quirks inspector
-│           ├── ResultCard.tsx     # Hero result, trust score, reasoning audit log, naive vs semantic comparison
-│           ├── DataGrid.tsx       # Matching verified records table & JSON record inspector
-│           └── EvaluatorModal.tsx # Evaluator tool to test custom CRM APIs or raw JSON
-```
+| **Task A** | **Enterprise AI Prompt Library Architecture** | Completed | [`Task_A_Prompt_Library.md`](Task_A_Prompt_Library.md) |
+| **Task B** | **Legal Team Workflow Transformation & Risk Boundaries** | Completed | [`Task_B_Legal_AI_Workflow.md`](Task_B_Legal_AI_Workflow.md) |
+| **Task D** | **Semantic Business Data Translation & Diagnostic Layer** | Shipped & Deployed | [`README.md`](#task-d-semantic-business-data-translation-layer) & [`src/`](src) |
 
 ---
 
 # Task D: Semantic Business Data Translation Layer
 
-> *Autonomous, dynamic translation layer that bridges plain English business questions to messy, non-standard SaaS data structures.*
+## Problem Statement & System Design Rationale
 
-## 🎯 Core Philosophy & Problem Statement
-
-When non-technical business users ask questions like **"How many open deals does Garima own?"**, traditional SaaS integrations and naive Text-to-SQL / RAG pipelines fail. 
+When business users ask questions like **"How many open deals does Garima own?"**, traditional SaaS integrations and naive Text-to-SQL or RAG pipelines fail.
 
 They fail because they rely on **textbook assumptions**:
 1. **Schema Mismatch**: They query official owner fields (`owner_id`), which in real-world teams are left blank or set to generic shared accounts. The real owner lives in an unindexed text field (`Assigned To`) full of nicknames (`"Gari"`, `"Garima S."`) and typos.
-2. **Implicit Business Logic**: A user asks for "lost deals," but the client never marks anything as lost—they drag it to a custom pipeline folder called `"Dead Leads"` while system status remains `"open"`.
-3. **The Silent Zero Disaster**: When standard queries fail to match textbook criteria, they output `0`, completely destroying user trust.
+2. **Implicit Business Logic**: A user asks for "lost deals," but the client never marks anything as lost—they drag it to a custom pipeline folder called `"Dead Leads"` while technical system status remains `"open"`.
+3. **The Misleading Zero**: When standard queries fail to match textbook criteria, they output `0`. Zero is worse than an error code because users believe it.
 
-### The Architectural Solution
+### Architectural Solution
 Rather than manually hardcoding per-client field mappings (which breaks the moment a client renames a field), this system introduces an **Autonomous 3-Tier Semantic Translation Engine**:
 
 ```
@@ -95,15 +55,15 @@ Rather than manually hardcoding per-client field mappings (which breaks the mome
 │ 3. Transparency, Diagnostic & Audit Layer             │
 │    - Generates human-explainable proof of translation   │
 │    - Performs Root Cause Diagnosis on 0-result cases    │
-└────────────────────────────┬───────────────────────────┘
+└────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 🌟 Key Technical Innovations
+## Key Technical Features
 
-### 1. Autonomous Data & Schema Profiling (Zero Manual Rules)
-When connected to any dataset or REST API, the system automatically inspects row value distributions:
+### 1. Autonomous Data & Schema Profiling
+When connected to any dataset or REST API payload, the system automatically inspects row value distributions:
 - **Free-Text Owner Profiling**: Scans string columns for human name distributions to detect hand-typed owner fields.
 - **Entity Alias Clustering**: Groups aliases (e.g. `Garima` → `["Garima", "Garima S.", "Gari", "Garima Sharma"]`) into unified canonical clusters.
 - **Title Tag Parsing**: Identifies priority flags stuffed into title brackets (e.g., `"[URGENT]"`, `"[CRITICAL]"`).
@@ -115,13 +75,13 @@ When a query is executed, the engine runs competing hypotheses:
 - **Hypothesis B (Discovered Semantic Translation)**: Uses free-text owner fields with alias resolution and filters out implicit dead stages.
 
 ### 3. Empirical Root Cause Zero-Diagnosis
-When a query yields **0 matches**, the system never just displays "0". It performs a tree-search diagnosis to answer **WHY**:
+When a query yields **0 matches**, the system never displays a cold "0". It performs a tree-search diagnosis to answer **WHY**:
 > *"Garima has 6 total deals, but 2 are parked in 'Dead Leads' and 1 is 'Closed Won'. Active deals = 3."*  
 > *"Rahul has 3 deals total, but ALL 3 are in 'Dead Leads' or 'Closed Lost'. Zero active deals remain."*
 
 ---
 
-## 🛠️ Multi-Platform Case Studies Included in Demo
+## Multi-Platform Case Studies Included in Demo
 
 The demonstration workspace includes 3 pre-loaded messy SaaS environments plus an **Evaluator Test Suite**:
 
@@ -135,7 +95,28 @@ The demonstration workspace includes 3 pre-loaded messy SaaS environments plus a
 
 ---
 
-## 🚀 Quickstart & Local Setup Instructions
+## Known Technical Limitations & System Boundaries
+
+To maintain full engineering transparency, the following technical trade-offs and boundaries in the current implementation should be noted:
+
+1. **Seed Lexicon + Heuristic Profiling (Not Pure Unconstrained LLM)**:
+   - The current lightweight browser implementation relies on a deterministic profiling engine using seed lexicons (`dead`, `lost`, `archive`, `terminated`) combined with cardinality and name distribution heuristics.
+   - *Production Roadmap:* Replace the static seed lexicon with a hybrid pipeline combining local regex/cardinality heuristics with zero-shot LLM classification (Claude / GPT-4o) for un-indexed custom stage vocabulary.
+
+2. **CORS & Authentication Boundary on Live REST Endpoints**:
+   - In Evaluator Mode, direct browser-side fetching (`fetch(apiUrl)`) to live SaaS platforms (Pipedrive, Zoho, Jira) will hit browser CORS policies and requires missing authentication headers (Bearer tokens / OAuth).
+   - *Production Roadmap:* Route external REST API queries through a secure backend proxy server (Node.js/Express or AWS Lambda) that handles token injection and CORS headers. Use **Option A (JSON Paste)** for local browser-side evaluator testing.
+
+3. **In-Browser Compute Scale Ceiling**:
+   - Full string scan and entity alias clustering run in-memory within the client browser. This executes in under 5ms for datasets up to ~5,000 rows.
+   - *Production Roadmap:* For enterprise datasets (>50,000 records), push string profiling down to the database tier using Postgres trigram indexing (`pg_trgm`) or vector similarity search (Qdrant / Pinecone).
+
+4. **Modeled Operational Metrics in Task B**:
+   - The time allocation figures in Task B (70% time reduction, 40-to-12 hours per week) are **modeled operational projections based on workflow mapping**, not measured empirical benchmarks. We recommend validating these projections via a 2-week time-sample pilot with Treelife legal associates.
+
+---
+
+## Quickstart & Local Setup Instructions
 
 ### Prerequisites
 - Node.js `v18.0.0` or higher
@@ -164,20 +145,3 @@ The demonstration workspace includes 3 pre-loaded messy SaaS environments plus a
    ```bash
    npm run build
    ```
-
----
-
-## 🧪 Testing Your Own CRM / API Data (Evaluator Mode)
-
-We built a dedicated **Evaluator Test Suite** directly into the UI so reviewers can plug in their own CRM API or custom datasets:
-
-1. Click **"Test Your Own CRM / API"** in the top right header.
-2. Select **Option A** to paste raw JSON records, OR **Option B** to input a live REST API URL (e.g. `https://api.yourcrm.com/v1/deals`).
-3. Click **"Apply & Run Autonomous Profiler"**.
-4. Watch the profiler discover column anomalies, build entity clusters, and answer natural language queries instantly!
-
----
-
-## 📄 License & Attribution
-
-Designed and built for **Treelife AI Technical Assessment**.

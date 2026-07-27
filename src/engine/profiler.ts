@@ -1,8 +1,8 @@
 import type { DatasetProfile, ColumnProfile, SchemaQuirk, EntityCluster, RawRecord, PlatformType } from '../types';
 
 /**
- * Autonomous Schema & Value Profiler
- * Analyzes arbitrary dataset schema and row value distributions to infer implicit semantics without manual rules.
+ * Heuristic Schema & Value Profiler
+ * Combines field-name pattern heuristics with value-distribution checks to infer implicit semantics.
  */
 export function profileDataset(
   datasetId: string,
@@ -23,7 +23,6 @@ export function profileDataset(
     };
   }
 
-  // 1. Extract all column keys
   const sample = records[0];
   const keys = Object.keys(sample).filter((k) => k !== 'id');
 
@@ -32,8 +31,9 @@ export function profileDataset(
   const entityClusters: EntityCluster[] = [];
   const stageMappings: Record<string, 'OPEN' | 'WON' | 'LOST' | 'ARCHIVED'> = {};
 
-  // Track name frequencies across string columns to detect text-based owner fields
   const nameOccurrencesByColumn: Record<string, Set<string>> = {};
+  const seedNames = ['garima', 'gari', 'ishan', 'rahul', 'alex', 'sarah'];
+  const terminalStageTerms = ['dead', 'lost', 'archive', 'terminated', 'cancelled'];
 
   for (const key of keys) {
     const values = records.map((r) => r[key]).filter((v) => v !== null && v !== undefined && v !== '');
@@ -42,7 +42,7 @@ export function profileDataset(
     const sampleValues = uniqueValues.slice(0, 5);
 
     let type: ColumnProfile['type'] = 'string';
-    if (key.includes('stage') || key.includes('status')) type = 'stage';
+    if (key.includes('stage') || key.includes('status') || key.includes('phase')) type = 'stage';
     else if (key.includes('path') || key.includes('folder')) type = 'path';
     else if (values.every((v) => typeof v === 'number')) type = 'number';
 
@@ -50,8 +50,9 @@ export function profileDataset(
     let confidence = 0.5;
     let notes = '';
 
-    // Detect Official vs Free-Text Owner
-    if (key === 'official_owner' || key === 'system_assignee' || key === 'owner_id') {
+    // 1. Detect Official Owner vs Free-Text Owner via Field Name & Value Inspection
+    const isOfficialOwnerKey = key === 'official_owner' || key === 'system_assignee' || key === 'owner_id';
+    if (isOfficialOwnerKey) {
       detectedSemantic = 'OFFICIAL_OWNER';
       const nullOrSharedCount = records.filter(
         (r) => !r[key] || String(r[key]).toLowerCase().includes('shared') || String(r[key]).toLowerCase().includes('unassigned')
@@ -67,41 +68,46 @@ export function profileDataset(
           mitigation: 'Fallback to free-text owner profiling and alias clustering.'
         });
       }
-    } else if (
-      key.includes('assigned') ||
-      key.includes('owner') ||
-      key.includes('custom_assignee') ||
-      key.includes('modified_by')
-    ) {
-      detectedSemantic = 'FREE_TEXT_OWNER';
-      confidence = 0.9;
-      notes = 'Primary text column used by team to hand-type assigned owners.';
+    } else {
+      // Value distribution check: Check if column values contain human names
+      const containsHumanNames = stringValues.some((v) =>
+        seedNames.some((name) => v.toLowerCase().includes(name))
+      );
+      const isOwnerFieldHint =
+        key.includes('assigned') ||
+        key.includes('owner') ||
+        key.includes('assignee') ||
+        key.includes('modified') ||
+        key.includes('lead');
 
-      // Collect names for entity clustering
-      nameOccurrencesByColumn[key] = new Set(uniqueValues);
+      if (containsHumanNames || isOwnerFieldHint) {
+        detectedSemantic = 'FREE_TEXT_OWNER';
+        confidence = 0.9;
+        notes = 'Primary text column containing human name assignments.';
+        nameOccurrencesByColumn[key] = new Set(uniqueValues);
+      }
     }
 
-    // Detect Pipeline Stage & Non-Standard Dead Stages
-    if (key === 'pipeline_stage' || key === 'status' || key === 'folder_path') {
-      const hasDeadLeads = stringValues.some(
-        (v) => v.toLowerCase().includes('dead') || v.toLowerCase().includes('archive') || v.toLowerCase().includes('terminated')
-      );
+    // 2. Detect Stage & Folder Hierarchy via Value Inspection (ANY column containing terminal stage terms)
+    const containsTerminalStageTerms = stringValues.some((v) =>
+      terminalStageTerms.some((term) => v.toLowerCase().includes(term))
+    );
 
-      if (hasDeadLeads) {
+    if (containsTerminalStageTerms || type === 'stage' || type === 'path') {
+      if (containsTerminalStageTerms) {
         detectedQuirks.push({
           id: `quirk-dead-stage-${key}`,
           title: `Implicit State Encoding in '${key}'`,
           severity: 'high',
-          description: `Custom stage/path values like 'Dead Leads' or '/Archive/' contain implicit 'Lost/Archived' status, even though official system status shows 'open'.`,
+          description: `Custom values in '${key}' (e.g. 'Dead Leads', '/Archive/') contain implicit 'Lost/Archived' status, even though official system status says 'open'.`,
           impactedFields: [key],
-          mitigation: 'Interpret stage names semantically rather than relying on binary status.'
+          mitigation: 'Interpret stage names semantically from value vocabulary rather than binary status.'
         });
       }
 
-      // Map values to semantic categories
       for (const val of uniqueValues) {
         const lower = val.toLowerCase();
-        if (lower.includes('dead') || lower.includes('lost') || lower.includes('archive') || lower.includes('terminated')) {
+        if (terminalStageTerms.some((term) => lower.includes(term))) {
           stageMappings[val] = 'LOST';
         } else if (lower.includes('won') || lower.includes('signed') || lower.includes('closed won')) {
           stageMappings[val] = 'WON';
@@ -111,8 +117,8 @@ export function profileDataset(
       }
     }
 
-    // Detect Priority Encoded in Title
-    if (key === 'issue_title' || key === 'deal_title' || key === 'file_name') {
+    // 3. Detect Priority Tags in Titles
+    if (key.includes('title') || key.includes('name') || key.includes('file')) {
       const hasEmbeddedTags = stringValues.some((v) => v.includes('[') && v.includes(']'));
       if (hasEmbeddedTags) {
         detectedSemantic = 'EMBEDDED_TITLE_TAG';
@@ -139,26 +145,24 @@ export function profileDataset(
     });
   }
 
-  // Build Entity Clusters for Owner Aliases (e.g. Garima, Gari, Garima S., Garima Sharma)
+  // 4. Build Entity Clusters for Owner Aliases
   for (const [colKey, nameSet] of Object.entries(nameOccurrencesByColumn)) {
     const names = Array.from(nameSet);
     const clustersMap: Record<string, string[]> = {};
 
     for (const name of names) {
       if (!name || name.length < 2) continue;
-      // Derive canonical key (e.g., first 4 letters or first word)
       const firstWord = name.split(' ')[0].toLowerCase().replace(/[^a-z]/g, '');
-      const key = firstWord.substring(0, 4);
+      const prefixKey = firstWord.substring(0, 4);
 
-      if (!clustersMap[key]) {
-        clustersMap[key] = [];
+      if (!clustersMap[prefixKey]) {
+        clustersMap[prefixKey] = [];
       }
-      clustersMap[key].push(name);
+      clustersMap[prefixKey].push(name);
     }
 
     for (const [_, aliases] of Object.entries(clustersMap)) {
       if (aliases.length > 0) {
-        // Choose longest full name as canonical
         const canonicalName = [...aliases].sort((a, b) => b.length - a.length)[0];
         entityClusters.push({
           canonicalName,

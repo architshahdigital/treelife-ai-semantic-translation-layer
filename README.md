@@ -58,7 +58,7 @@ Rather than manually hardcoding per-client field mappings (which breaks the mome
 │ 3. Transparency, Diagnostic & Audit Layer             │
 │    - Generates human-explainable proof of translation   │
 │    - Performs Root Cause Diagnosis on 0-result cases    │
-└────────────────────────────────────────────────────────┘
+└────────────────────────────┬───────────────────────────┘
 ```
 
 ---
@@ -104,7 +104,7 @@ To maintain full engineering transparency, the following technical trade-offs an
 
 1. **Seed Lexicon + Heuristic Profiling (Not Pure Unconstrained LLM)**:
    - The current lightweight browser implementation relies on a deterministic profiling engine using seed lexicons (`dead`, `lost`, `archive`, `terminated`) combined with cardinality and name distribution heuristics.
-   - *Production Roadmap:* Replace the static seed lexicon with a hybrid pipeline combining local regex/cardinality heuristics with zero-shot LLM classification (Claude / GPT-4o) for un-indexed custom stage vocabulary.
+   - *Production Roadmap:* Replace the static seed lexicon with a hybrid pipeline combining local regex/cardinality heuristics with zero-shot LLM classification (Sonnet 3.7 / GPT-4.5) for un-indexed custom stage vocabulary.
 
 2. **CORS & Authentication Boundary on Live REST Endpoints**:
    - In Evaluator Mode, direct browser-side fetching (`fetch(apiUrl)`) to live SaaS platforms (Pipedrive, Zoho, Jira) will hit browser CORS policies and requires missing authentication headers (Bearer tokens / OAuth).

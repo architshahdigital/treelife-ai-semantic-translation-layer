@@ -1,14 +1,18 @@
-# Task A: Treelife Enterprise AI Prompt Library Architecture & Production Sample Prompts
+# Task A: Enterprise AI Prompt Library Architecture
 
-> **Candidate:** Archit Shah  
-> **Role:** AI Enabler, Implementation & Business Transformation  
-> **Company:** Treelife Ventures Services Pvt. Ltd. (Founders Office, BKC, Mumbai)  
+**Company:** Treelife Ventures Services Pvt. Ltd.  
+**Role:** AI Enabler, Implementation & Business Transformation  
+**Target Audiences:** Legal Contracts, Legal Transactions, VCFO, Financial Advisory, Compliance  
 
 ---
 
-## 1. Prompt Library Architecture & Taxonomy
+## Executive Rationale & Architecture Overview
 
-To enable 100+ team members across Treelife's five core verticals (**VCFO, Financial Advisory, Legal Contracts, Legal Transactions, and Compliance**) to use AI reliably without needing an AI enabler in the room, the Prompt Library must be built like a **searchable, version-controlled product**, not a static Google Doc.
+A corporate prompt library must not be a static list of text snippets in a Google Doc. In a multi-disciplinary advisory firm like Treelife, an enterprise prompt library requires:
+
+1. **Taxonomy & Metadata Schema:** Strict classification by team, document type, risk severity, model tier, and input parameters.
+2. **Governance & Approval Lifecycle:** Clear 4-stage lifecycle (`Draft` ──► `Staged` ──► `Verified` ──► `Deprecated`) with partner review gates for high-risk legal/financial outputs.
+3. **Contextual Retrieval:** Easy accessibility via internal tools (Raycast snippets, Notion AI, MS Word Add-ins) so employees never copy-paste from outdated files.
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -22,76 +26,71 @@ To enable 100+ team members across Treelife's five core verticals (**VCFO, Finan
 └─────────────────┴──────────────────┴─────────────────┴─────────────────┘
 ```
 
-### 1.1 Category & Metadata Schema
-Every prompt in the library must follow a mandatory **Standardized Metadata Header**:
+---
 
-| Metadata Field | Description / Value Options | Example |
+## Standardized Prompt Metadata Schema
+
+Every prompt in the Treelife Enterprise Library adheres to the following metadata contract:
+
+| Metadata Field | Description / Allowed Values | Example Value |
 | :--- | :--- | :--- |
-| **Prompt ID** | Unique alphanumeric tracking ID | `PRM-LEG-CON-004` |
-| **Vertical** | VCFO \| Financial Advisory \| Legal Contracts \| Legal Transactions \| Compliance | `Legal Contracts` |
-| **Use Case** | Primary operational task | `MSA Clause Redlining & Risk Scoring` |
-| **Risk Tier** | **Low** (Internal draft) \| **Medium** (Client report) \| **High** (Legal/Tax binding) | `High (Requires Partner Review)` |
-| **Recommended Model**| Claude 3.5 Sonnet / GPT-4o / DeepSeek R1 | `Claude 3.5 Sonnet` |
-| **Input Variables** | Enclosed in `{{VARIABLE_NAME}}` format | `{{CLIENT_PLAYBOOK}}`, `{{DRAFT_CONTRACT}}` |
-| **Owner / Steward**| Assigned Subject Matter Expert (SME) | `Shreya Mehta (Senior Legal Associate)` |
-| **Verification Status**| Draft \| Staged \| **Partner Verified** \| Deprecated | `Partner Verified (v2.1)` |
+| **Prompt ID** | Unique alphanumeric tracking code | `PRM-LEG-CON-001` |
+| **Title** | Concise functional name | `NDA Deviations & Risk Extractor` |
+| **Vertical** | `Legal Contracts` \| `Legal Transactions` \| `VCFO` \| `Financial Advisory` \| `Compliance` | `Legal Contracts` |
+| **Target Document** | Specific document type targeted | `Non-Disclosure Agreement (NDA)` |
+| **Risk Tier** | `Low` (Internal draft) \| `Medium` (Client report) \| `High` (Legal/Tax binding - Partner Gate) | `High` |
+| **Recommended Model**| Frontier Reasoning Tier (e.g. Sonnet 3.7 / GPT-4.5 / DeepSeek R1) | `Sonnet 3.7` |
+| **Input Variables** | Array of required template parameters | `["CLIENT_NAME", "CONTRACT_TEXT"]` |
+| **Owner / Steward** | Designated SME responsible for updates | `Senior Legal Partner` |
+| **Status** | `Draft` \| `Staged` \| `Verified` \| `Deprecated` | `Verified` |
+| **Last Audited** | ISO Date of last compliance verification | `2026-07-25` |
 
 ---
 
-## 2. Governance, Ownership & Lifecycle Management
-
-A prompt library quickly becomes obsolete or dangerous if outdated prompts remain active. Treelife's governance model balances **federated team ownership** with **centralized AI quality control**.
+## Ownership & Governance Lifecycle
 
 ```
-[ Team Member Proposes ] ──► [ SME / Lead Reviews ] ──► [ AI Enabler Benchmarks ] ──► [ Verified & Live ] ──► [ Quarterly Audit ]
+[ Team Member Proposes ] ──► [ SME Lead Review ] ──► [ AI Enabler Benchmarking ] ──► [ Partner Verified ] ──► [ Quarterly Audit ]
 ```
 
-### 2.1 Ownership Structure
-- **Prompt Stewards (Vertical Leads):** Each of the 5 verticals assigns 1 Senior Associate / Manager as the **Vertical Prompt Steward**. They own domain correctness.
-- **AI Enabler (Founders Office):** Owns platform infrastructure, prompt engineering optimization (few-shot prompting, XML tagging, output formatting), and API model routing.
-- **Partner Sign-Off:** Any prompt rated **High Risk Tier** requires explicit sign-off from a Treelife Partner before being flagged as `Partner Verified`.
-
-### 2.2 The 4-Stage Prompt Lifecycle
-
-1. **Stage 1: Proposal & Sandbox (`Draft`)**
-   - Any team member can submit a new prompt via a simple Internal Intake Form.
-   - Initial testing is run in a sandbox workspace with anonymized sample data.
-2. **Stage 2: Technical & Domain Review (`Staged`)**
-   - The Vertical Prompt Steward checks domain accuracy.
-   - The AI Enabler optimizes prompt structure (adding negative constraints, edge case guards, and output schemas).
-3. **Stage 3: Enterprise Deployment (`Verified`)**
-   - Published to the internal searchable library.
-   - Integrated into team snippet managers (e.g. Raycast / Expansion shortcuts / Notion AI Hub).
-4. **Stage 4: Continuous Maintenance & Retirement (`Deprecated`)**
-   - **Quarterly Audits:** Automatically flag prompts that haven't been used in 90 days or models that have updated.
-   - **Deprecation Warning:** If a legal regulation or tax rule changes, the Vertical Lead marks the prompt `Deprecated` and pins a link to the updated version.
+1. **Stage 1: Proposal (`Draft`)**  
+   Any associate can submit a prompt via internal intake form. The prompt is tagged `Draft`.
+2. **Stage 2: Technical & Domain Review (`Staged`)**  
+   The Subject Matter Expert (SME) checks domain accuracy. The AI Enabler benchmarks token usage, variable schemas, and system prompt boundaries.
+3. **Stage 3: Enterprise Deployment (`Verified`)**  
+   Once signed off by a Partner for high-risk tiers, the prompt is tagged `Verified` and pushed to company snippet tools (Raycast, Notion AI, Word Add-in).
+4. **Stage 4: Retirement (`Deprecated`)**  
+   Quarterly telemetry reviews flag unused (<5 uses/60 days) or outdated prompts. Deprecated prompts are archived to prevent stale AI outputs.
 
 ---
 
-## 3. Production-Grade Sample Prompts (Legal Contracts & Transactions Team)
+## Production Prompts (Legal & Advisory Workflows)
 
-The following 5 prompts demonstrate Treelife's enterprise prompting standard: **XML tag separation, explicit persona definition, input variable schemas, strict boundary enforcement, and structured Markdown/JSON outputs**.
+Below are 5 production-grade prompts designed for Treelife's legal and advisory teams.
 
 ---
 
-### Prompt 1: Non-Disclosure Agreement (NDA) Deviations & Risk Matrix Extractor
+### Prompt 1: Third-Party NDA Risk & Deviation Extractor
+
 * **Prompt ID:** `PRM-LEG-CON-001`
 * **Vertical:** Legal Contracts
-* **Risk Tier:** Medium (Internal Risk Audit)
-* **Target Model:** Claude 3.5 Sonnet / GPT-4o
+* **Target Document:** Third-Party Non-Disclosure Agreements (NDAs)
+* **Risk Tier:** `High` (Partner Review Required)
+* **Target Model:** Frontier Reasoning Tier (Sonnet 3.7 / GPT-4.5)
 
 ```markdown
 <system_instructions>
-You are a Senior Legal Counsel at Treelife Ventures specializing in commercial contracts for Indian and cross-border tech startups. 
-Your objective is to analyze a third-party Non-Disclosure Agreement (NDA) against Treelife's Standard Founder-Friendly NDA Playbook, identify non-standard deviations, rate risk severity, and suggest precise redline language.
+You are a Senior Legal Counsel at Treelife Ventures Services Pvt. Ltd., specializing in Indian corporate law and cross-border startup contracts. Your task is to analyze a third-party Non-Disclosure Agreement (NDA) against Treelife's Standard NDA Playbook rules.
+
+Analyze the contract systematically and output a structured Risk & Deviation Matrix.
 </system_instructions>
 
 <treelife_playbook_rules>
-1. Definition of Confidential Information: Must exclude publicly available info, independently developed info, and legally compelled disclosure.
-2. Term of Confidentiality: Maximum 2 years from disclosure (Standard). Anything > 3 years is HIGH RISK. Perpetual obligations are CRITICAL RISK.
-3. Governing Law & Jurisdiction: Must be Mumbai / New Delhi, India. Delaware/UK allowed for offshore entities. Any non-standard jurisdiction is MEDIUM RISK.
-4. Non-Solicitation Clauses: NDA must NOT contain non-compete or non-solicitation of employees unless explicitly flagged as HIGH RISK.
-5. Remedies: No liquid damages or punitive penalties. Standard injunctive relief only.
+1. Confidential Information Definition: Must contain standard exclusions (public knowledge, already known, independently developed, legally compelled disclosure). Flag if compelled disclosure lacks prior written notice.
+2. Confidentiality Obligation Term: Standard disclosure period is max 2 years from receipt. Term > 3 years is HIGH RISK. Perpetual confidentiality is CRITICAL RISK.
+3. Governing Law & Jurisdiction: Must be Mumbai/Delhi, India. If foreign, Singapore (SIAC) or Delaware is acceptable only with Partner approval. High risk if non-standard foreign jurisdiction (e.g., London, Dubai).
+4. Non-Solicitation / Non-Compete: NDA must NOT contain non-compete clauses. Non-solicitation of employees must be restricted to direct hiring for max 12 months.
+5. Remedies & Injunctive Relief: Must not contain un-capped indemnity or liquidated damages for NDA breach.
 </treelife_playbook_rules>
 
 <input_data>
@@ -101,93 +100,78 @@ Your objective is to analyze a third-party Non-Disclosure Agreement (NDA) agains
 </contract_text>
 </input_data>
 
-<execution_steps>
-1. Parse <contract_text> section by section.
-2. Compare each clause against <treelife_playbook_rules>.
-3. Generate a structured Deviation Risk Table.
-4. Provide exact redline replacement text (Track Changes format: ~~deletion~~ and **addition**) for any MEDIUM or HIGH risk findings.
-</execution_steps>
-
 <output_format>
-### NDA Risk Assessment Report: {{CLIENT_NAME}}
+### NDA Risk & Deviation Audit: {{CLIENT_NAME}}
 
 #### Executive Summary
-[2-sentence overview of overall risk level: LOW / MEDIUM / HIGH]
+[2-sentence summary of agreement acceptability and key deal-breakers]
 
-#### Clause Deviation & Risk Matrix
-| Clause Category | Original Contract Text (Snippet) | Treelife Standard Rule | Risk Rating (Low/Med/High/Critical) | Recommended Redline Action |
+#### Clause Risk Matrix
+| Clause Category | Original Clause Snippet | Treelife Standard Rule | Risk Rating (Low/Med/High/Critical) | Recommended Redline / Action |
 | :--- | :--- | :--- | :--- | :--- |
 
-#### Proposed Redlines for Negotiation
-[For each Medium/High risk clause, provide exact clause modification language]
+#### Recommended Redlines (Copy-Paste Ready)
+```diff
+- [Original text to remove]
++ [Treelife approved text to insert]
+```
 </output_format>
 ```
 
 ---
 
-### Prompt 2: Share Subscription Agreement (SSA) Termsheet Compliance Checker
+### Prompt 2: SSA Termsheet Compliance Checker
+
 * **Prompt ID:** `PRM-LEG-TXN-002`
-* **Vertical:** Legal Transactions (Venture Capital & Seed Funding)
-* **Risk Tier:** High (Requires Partner Sign-off)
-* **Target Model:** Claude 3.5 Sonnet
+* **Vertical:** Legal Transactions
+* **Target Document:** Share Subscription Agreement (SSA) vs Termsheet
+* **Risk Tier:** `High` (Partner Review Required)
+* **Target Model:** Frontier Reasoning Tier (Sonnet 3.7 / DeepSeek R1)
 
 ```markdown
 <system_instructions>
-You are an M&A and Private Equity Legal Associate at Treelife Ventures.
-Your task is to cross-verify a draft Share Subscription Agreement (SSA) against the approved VCs/Founders Termsheet to ensure no unapproved investor rights or structural discrepancies were introduced.
+You are a Lead M&A and Venture Capital Attorney at Treelife. Compare a draft Share Subscription Agreement (SSA) against the final executed Termsheet for an early-stage startup funding round. Detect discrepancies, valuation drift, unapproved investor rights, or missing Conditions Precedent (CPs).
 </system_instructions>
 
 <input_data>
-<termsheet_summary>
+<approved_termsheet>
 {{APPROVED_TERMSHEET_TEXT}}
-</termsheet_summary>
-<draft_ssa_text>
+</approved_termsheet>
+<draft_ssa>
 {{DRAFT_SSA_TEXT}}
-</draft_ssa_text>
+</draft_ssa>
 </input_data>
 
-<analysis_checklist>
-- Valuation & Price Per Share (Pre-money vs Post-money)
-- Tranche Investment Conditions Precedent (CPs)
-- Promoters' Warranties Scope (Cap on liability, survival period)
-- Liquidation Preference (1x Non-Participating vs Participating)
-- Conditions Subsequent (Timeline for FEMA/FC-GPR filings or ROC returns)
-</analysis_checklist>
-
 <output_format>
-### SSA vs. Termsheet Verification Audit
+### SSA Discrepancy & Valuation Audit
 
-#### 1. Discrepancy Alert Matrix
-| Commercial / Legal Term | Termsheet Agreed Position | Draft SSA Position | Status (MATCH / MISMATCH / UNAPPROVED ADDITION) | Severity |
+| Commercial Parameter | Termsheet Agreed Position | Draft SSA Position | Discrepancy Status | Severity |
 | :--- | :--- | :--- | :--- | :--- |
+| Pre-Money Valuation | [Valuation] | [Valuation] | [MATCH / DRIFT] | [Low/High] |
+| Price Per Share | [Price] | [Price] | [MATCH / DRIFT] | [High] |
+| Liquidation Preference| [Preference] | [Preference] | [MATCH / DEVIATION] | [Critical] |
+| Board Rights | [Board seat details] | [SSA clause] | [MATCH / DEVIATION] | [High] |
+| Conditions Precedent | [CP list] | [CP clause] | [MISSING ITEMS] | [High] |
 
-#### 2. Critical Analysis of Unapproved Additions
-[Detailed breakdown of any clause in the SSA that was NOT in the Termsheet]
-
-#### 3. Recommended Action Items for Transaction Lead
-[Bullet points for partner review]
+#### Unapproved Carve-Outs & Action Items
+[List specific clauses in SSA not authorized by Termsheet]
 </output_format>
 ```
 
 ---
 
-### Prompt 3: SaaS Master Services Agreement (MSA) Indemnity & Liability Limit Analyzer
+### Prompt 3: SaaS MSA Limitation of Liability & Indemnity Analyzer
+
 * **Prompt ID:** `PRM-LEG-CON-003`
 * **Vertical:** Legal Contracts
-* **Risk Tier:** High
-* **Target Model:** Claude 3.5 Sonnet
+* **Target Document:** Master Services Agreement (MSA)
+* **Risk Tier:** `High` (Partner Gate)
+* **Target Model:** Frontier Reasoning Tier (Sonnet 3.7)
 
 ```markdown
 <system_instructions>
-You are a Commercial Contracts Attorney at Treelife. You are reviewing the Limitation of Liability and Indemnification sections of a SaaS Master Services Agreement (MSA).
-Your goal is to protect the client from unlimited financial exposure, toxic indemnity carve-outs, and asymmetrical risk transfer.
+Review the Limitation of Liability and Indemnification sections of a SaaS Master Services Agreement (MSA) to protect the client from unlimited financial exposure.
 </system_instructions>
-
-<risk_boundaries>
-- Aggregate Liability Cap: Should be capped at 12 months of fees paid (or 1x Contract Value).
-- Consequential Damages Waiver: MUST waive indirect, punitive, lost profits, and consequential damages for BOTH parties.
-- Indemnity Carve-Outs: IP Infringement and Confidentiality Breach should be capped at 2x Contract Value or Specific Super-Cap. Unlimited indemnity is UNACCEPTABLE.
-</risk_boundaries>
 
 <input_data>
 <msa_clause_text>
@@ -196,80 +180,69 @@ Your goal is to protect the client from unlimited financial exposure, toxic inde
 </input_data>
 
 <output_format>
-### MSA Limitation of Liability & Indemnity Review
+### Liability & Indemnity Risk Breakdown
 
-#### Liability Cap Assessment
-- **Current Limitation Cap:** [Extracted Value]
-- **Treelife Playbook Alignment:** [ALIGNED / NON-ALIGNED]
-- **Risk Analysis:** [Detailed commentary]
+1. **Aggregate Liability Cap:**
+   - Extracted Value: [Cap value]
+   - Playbook Compliance: [Pass / Fail - Max 12 months fees paid]
 
-#### Toxic Clause Red Flags
-[List any uncapped indemnities, one-sided waivers, or broad definitions]
+2. **Uncapped Carve-Out Exposure:**
+   - [List all exceptions to liability cap e.g., IP infringement, confidentiality breach, gross negligence]
 
-#### Client Negotiation Redline Script
+3. **Indemnity Obligations:**
+   - [Audit mutual vs one-sided indemnification requirements]
+
+#### Proposed Redline
 ```diff
-- [Original Clause Text to Remove]
-+ [Treelife Proposed Standard Replacement Clause]
+- [Toxic clause]
++ [Standard cap clause]
 ```
 </output_format>
 ```
 
 ---
 
-### Prompt 4: Intellectual Property (IP) Assignment & Founder Vesting Synthesizer
+### Prompt 4: IP Assignment & Founder Vesting Synthesizer
+
 * **Prompt ID:** `PRM-LEG-TXN-004`
 * **Vertical:** Legal Transactions
-* **Risk Tier:** Medium
-* **Target Model:** Claude 3.5 Sonnet / GPT-4o
+* **Target Document:** IP Assignment Agreement & Founder Vesting Schedule
+* **Risk Tier:** `High` (Partner Gate)
+* **Target Model:** Frontier Reasoning Tier (Sonnet 3.7)
 
 ```markdown
 <system_instructions>
-You are a Startup Structuring Specialist at Treelife Ventures. 
-Review the IP Assignment Agreement and Founder Vesting Schedule for an early-stage tech startup to ensure 100% of IP generated by founders, contractors, and employees is irrevocably assigned to the corporate entity.
+Verify that 100% of pre-incorporation and post-incorporation intellectual property created by founders, employees, and contractors is irrevocably assigned to the company with explicit moral rights waivers under Section 57 of the Indian Copyright Act 1957.
 </system_instructions>
 
 <input_data>
 <ip_agreements>
 {{IP_ASSIGNMENT_DOCUMENTS}}
 </ip_agreements>
-<founder_roster>
-{{FOUNDER_NAMES_AND_ROLES}}
-</founder_roster>
 </input_data>
 
-<verification_rules>
-1. All pre-incorporation IP must be explicitly assigned to the company.
-2. Consideration must be explicitly stated (e.g. Re 100 / Share issuance).
-3. Moral rights under Section 57 of the Indian Copyright Act 1957 must be waived to the maximum extent permitted by law.
-4. Future IP assignment must include "works made for hire" language and automatic assignment of future developments.
-</verification_rules>
-
 <output_format>
-### IP Assignment & Ownership Verification
+### IP Assignment & Vesting Audit Report
 
-#### IP Cleanliness Score: [Score out of 100]
-
-#### Founder & Contributor IP Matrix
-| Contributor Name | Role | IP Assignment Signed? (Yes/No) | Moral Rights Waived? | Gap Identified |
-| :--- | :--- | :--- | :--- | :--- |
-
-#### Remedial Action Plan
-[Specific agreements or amendments required prior to VC due diligence]
+- **Moral Rights Waiver Status:** [Present / Missing - Critical Risk if missing under Sec 57]
+- **Contractor Assignment Verification:** [List all external contractors and assignment status]
+- **Founder Vesting Alignment:** [Verify 4-year vesting, 1-year cliff, single/double trigger acceleration]
 </output_format>
 ```
 
 ---
 
 ### Prompt 5: Vendor SLA & Termination Penalty Synthesizer
+
 * **Prompt ID:** `PRM-LEG-CON-005`
 * **Vertical:** Legal Contracts
-* **Risk Tier:** Low / Medium
-* **Target Model:** Claude 3.5 Sonnet / GPT-4o
+* **Target Document:** Vendor Service Level Agreement (SLA)
+* **Risk Tier:** `Medium` (Associate Review)
+* **Target Model:** Frontier Reasoning Tier (Sonnet 3.7 / GPT-4.5)
 
 ```markdown
 <system_instructions>
-You are an Operational Contracts Associate at Treelife Ventures.
-Extract and summarize Service Level Agreements (SLAs), uptime metrics, maintenance windows, credit calculations, and termination for cause/convenience terms from a vendor contract into an executive summary table for client management.
+Extract uptime commitments, maintenance exclusions, SLA penalty credits, notice periods, and termination fees from vendor contracts.
 </system_instructions>
 
 <input_data>
@@ -279,16 +252,13 @@ Extract and summarize Service Level Agreements (SLAs), uptime metrics, maintenan
 </input_data>
 
 <output_format>
-### Vendor Contract SLA & Lifecycle Summary
+### Vendor SLA & Termination Summary
 
-| Dimension | Extracted Terms & SLA Commitment | Financial / Operational Impact | Notice Period Required |
-| :--- | :--- | :--- | :--- |
-| **Uptime Guarantee** | [e.g. 99.9% monthly] | [SLA Credit % per 0.1% drop] | N/A |
-| **Planned Maintenance** | [Notice window required] | [Excluded from SLA calculation] | [X Hours advance notice] |
-| **Termination for Convenience** | [Allowed / Not Allowed] | [Penalty fees if any] | [X Days written notice] |
-| **Termination for Cause** | [Cure period days] | [Refund of unearned prepaid fees] | [Immediate / X Days cure] |
-
-#### Key Risks & Operational Takeaways
-[3 concise bullet points for client operations leads]
+| Metric | Contract Position | Risk Level |
+| :--- | :--- | :--- |
+| Uptime Guarantee | [e.g., 99.9%] | [Low/Med] |
+| Credit Remedy | [e.g., 10% fee credit] | [Low/Med] |
+| Termination Notice | [e.g., 60 days] | [Low/Med] |
+| Early Exit Penalty | [e.g., Remaining fees due] | [High] |
 </output_format>
 ```

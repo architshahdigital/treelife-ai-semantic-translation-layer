@@ -42,7 +42,7 @@ This Notion workspace contains the complete end-to-end deliverables for the **Tr
 - **Prompt ID:** Unique alphanumeric code (e.g. `PRM-LEG-CON-001`).
 - **Vertical:** Legal Contracts / Transactions / VCFO / Financial Advisory / Compliance.
 - **Risk Tier:** **Low** (Internal draft) | **Medium** (Client report) | **High** (Legal/Tax binding - Partner Gate).
-- **Recommended Model Tier:** Frontier Reasoning Tier (e.g., Claude 3.5 Sonnet / GPT-4o).
+- **Recommended Model Tier:** Frontier Reasoning Tier (e.g., Sonnet 3.7 / GPT-4.5 / DeepSeek R1).
 - **Input Variables:** Formatted as `{{VARIABLE_NAME}}`.
 - **Owner / Steward:** Designated Subject Matter Expert (SME).
 
@@ -272,7 +272,7 @@ TRANSFORMED (12 hrs)  : [ Intake 3% ] [ Auto-Draft 7% ]   [ Risk Gate Review 15%
 │ 3. Transparency, Diagnostic & Audit Layer             │
 │    - Generates human-explainable proof of translation   │
 │    - Performs Root Cause Diagnosis on 0-result cases    │
-└────────────────────────────────────────────────────────┘
+└────────────────────────────┬───────────────────────────┘
 ```
 
 ---
@@ -293,7 +293,7 @@ TRANSFORMED (12 hrs)  : [ Intake 3% ] [ Auto-Draft 7% ]   [ Risk Gate Review 15%
 
 1. **Seed Lexicon + Heuristic Profiling (Not Pure Unconstrained LLM)**:
    - The current browser implementation relies on a deterministic profiling engine using seed lexicons (`dead`, `lost`, `archive`, `terminated`) combined with cardinality and name distribution heuristics.
-   - *Production Roadmap:* Replace the static seed lexicon with a hybrid pipeline combining local regex/cardinality heuristics with zero-shot LLM classification (Claude / GPT-4o) for un-indexed custom stage vocabulary.
+   - *Production Roadmap:* Replace the static seed lexicon with a hybrid pipeline combining local regex/cardinality heuristics with zero-shot LLM classification (Sonnet 3.7 / GPT-4.5) for un-indexed custom stage vocabulary.
 
 2. **CORS & Authentication Boundary on Live REST Endpoints**:
    - In Evaluator Mode, direct browser-side fetching (`fetch(apiUrl)`) to live SaaS platforms (Pipedrive, Zoho, Jira) will hit browser CORS policies and requires missing authentication headers (Bearer tokens / OAuth).

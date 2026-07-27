@@ -3,7 +3,8 @@
 **Candidate:** Archit Shah  
 **Role:** AI Enabler, Implementation & Business Transformation  
 **Company:** Treelife Ventures Services Pvt. Ltd. (Founders Office, BKC, Mumbai)  
-**GitHub Repository:** [https://github.com/architshahdigital/treelife-ai-semantic-translation-layer](https://github.com/architshahdigital/treelife-ai-semantic-translation-layer)  
+👉 **Live Netlify App:** [https://treelifeai.netlify.app/](https://treelifeai.netlify.app/)  
+👉 **GitHub Repository:** [https://github.com/architshahdigital/treelife-ai-semantic-translation-layer](https://github.com/architshahdigital/treelife-ai-semantic-translation-layer)  
 
 ---
 
@@ -15,7 +16,7 @@ This Notion workspace contains the complete end-to-end deliverables for the **Tr
 | :--- | :--- | :--- | :--- |
 | **Task A** | **Enterprise AI Prompt Library Architecture & 5 Sample Prompts** | Complete | [Go to Task A](#task-a-the-prompt-library) |
 | **Task B** | **Legal Team Workflow Transformation, Tool Stack & Risk Boundaries** | Complete | [Go to Task B](#task-b-the-legal-team-workflow) |
-| **Task D** | **Semantic Business Data Translation & Diagnostic Layer (Live Code)** | Shipped & Deployed | [Go to Task D](#task-d-semantic-business-data-translation-layer) |
+| **Task D** | **Semantic Business Data Translation & Diagnostic Layer (Live Code)** | Shipped & Deployed | [Live Web App](https://treelifeai.netlify.app/) |
 
 ---
 
@@ -240,7 +241,8 @@ TRANSFORMED (12 hrs)  : [ Intake 3% ] [ Auto-Draft 7% ]   [ Risk Gate Review 15%
 
 > **Goal:** Build an autonomous translation layer that bridges plain English business questions to non-standard, messy SaaS data structures with transparent audit trails and zero-result root cause diagnostics.
 
-🔗 **Live Codebase:** [https://github.com/architshahdigital/treelife-ai-semantic-translation-layer](https://github.com/architshahdigital/treelife-ai-semantic-translation-layer)
+👉 **Live Netlify Web App:** [https://treelifeai.netlify.app/](https://treelifeai.netlify.app/)  
+👉 **Live GitHub Codebase:** [https://github.com/architshahdigital/treelife-ai-semantic-translation-layer](https://github.com/architshahdigital/treelife-ai-semantic-translation-layer)
 
 ---
 

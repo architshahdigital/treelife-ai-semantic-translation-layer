@@ -3,6 +3,9 @@
 **Technical Assessment Submission**  
 *Autonomous, dynamic translation layer that bridges plain English business questions to non-standard, messy SaaS data structures.*
 
+👉 **LIVE DEMO URL:** [https://treelifeai.netlify.app/](https://treelifeai.netlify.app/)  
+👉 **GITHUB REPOSITORY:** [https://github.com/architshahdigital/treelife-ai-semantic-translation-layer](https://github.com/architshahdigital/treelife-ai-semantic-translation-layer)
+
 ---
 
 ## Executive Submission Index
@@ -13,7 +16,7 @@ This repository contains the complete end-to-end deliverables for the **Treelife
 | :--- | :--- | :--- | :--- |
 | **Task A** | **Enterprise AI Prompt Library Architecture** | Completed | [`Task_A_Prompt_Library.md`](Task_A_Prompt_Library.md) |
 | **Task B** | **Legal Team Workflow Transformation & Risk Boundaries** | Completed | [`Task_B_Legal_AI_Workflow.md`](Task_B_Legal_AI_Workflow.md) |
-| **Task D** | **Semantic Business Data Translation & Diagnostic Layer** | Shipped & Deployed | [`README.md`](#task-d-semantic-business-data-translation-layer) & [`src/`](src) |
+| **Task D** | **Semantic Business Data Translation & Diagnostic Layer** | Shipped & Deployed | [Live App](https://treelifeai.netlify.app/) & [`src/`](src) |
 
 ---
 
@@ -116,16 +119,12 @@ To maintain full engineering transparency, the following technical trade-offs an
 
 ---
 
-## Deployment & Hosting Options
+## Live Demo & Local Development Setup
 
-### Option 1: Netlify Deployment (Recommended)
-This repository includes a pre-configured `netlify.toml` file. To deploy:
-1. Log in to [app.netlify.com](https://app.netlify.com).
-2. Click **Add new site** → **Import an existing project** → Select **GitHub**.
-3. Choose `architshahdigital/treelife-ai-semantic-translation-layer`.
-4. Netlify will auto-detect `netlify.toml` and deploy the site in ~30 seconds.
+### 🌐 Live Production Application
+👉 **[https://treelifeai.netlify.app/](https://treelifeai.netlify.app/)**
 
-### Option 2: Local Development Setup
+### Local Setup Instructions
 ```bash
 git clone https://github.com/architshahdigital/treelife-ai-semantic-translation-layer.git
 cd treelife-ai-semantic-translation-layer
